@@ -71,10 +71,10 @@ namespace DotNetRegexTutorial
             
             Assert.Equal("1-22-333", groups.First().Value);
 
-            Group one = match.Groups.Skip(1).First();
+            Group one = match.Groups.OfType<Group>().Skip(1).First();
             Assert.Equal("1", one.Value);
 
-            Group fours = match.Groups.Last();
+            Group fours = match.Groups.OfType<Group>().Last();
             Assert.False(fours.Success);
         }
 
