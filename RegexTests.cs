@@ -79,6 +79,17 @@ namespace DotNetRegexTutorial
         }
 
         [Fact]
+        public void Regex_OfType_For_Linq()
+        {
+            IEnumerable<Match> matches = Regex.Matches("1 22 333", @"\d+").OfType<Match>();
+            Assert.Equal(new[] { "1", "22", "333" }, matches.Select(m => m.Value));
+
+            // GroupCollection is also an IEnumerable<KeyValuePair<string, Group>>
+            IEnumerable<Group> groups = Regex.Match("1-22", @"(\d+)-(\d+)").Groups.OfType<Group>();
+            Assert.Equal(new[] { "1-22", "1", "22" }, groups.Select(g => g.Value));
+        }
+
+        [Fact]
         public void Regex_Matches_NamedGroups()
         {
             IReadOnlyList<Match> matches = Regex.Matches("1-22, 1-2", @"(?<one>\d+)-(?<two>\d+)");
