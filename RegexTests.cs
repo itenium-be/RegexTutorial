@@ -192,9 +192,8 @@ namespace DotNetRegexTutorial
         {
             Assert.Equal(["1", "22", "333"], Regex.Split("1, 22,333", @",\s*"));
 
-            Assert.Equal(["1", "2"], Regex.Split("1-2", "-"));
-
             // Captured groups end up in the result
+            Assert.Equal(["1", "2"], Regex.Split("1-2", "-"));
             Assert.Equal(["1", "-", "2"], Regex.Split("1-2", "(-)"));
         }
 
@@ -252,12 +251,11 @@ namespace DotNetRegexTutorial
             Assert.Equal("^(a+)+$", ex.Pattern);
         }
 
-
-        // RegexOptions.Compiled: Increased startup time for decreased execution time
-
         #endregion
 
         #region GeneratedRegex
+
+        // RegexOptions.Compiled: Increased startup time for decreased execution time
 
         [GeneratedRegex(@"(\d+)-(\d+)")]
         private static partial Regex DashedNumbers { get; }
