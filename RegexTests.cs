@@ -8,12 +8,6 @@ namespace DotNetRegexTutorial
 {
     public partial class RegexTests
     {
-        // Not Covered:
-        // Subexpression captures:
-        // https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.capture?view=netframework-4.8
-        // Regex.Split():
-        // https://docs.microsoft.com/en-us/dotnet/api/system.text.regularexpressions.regex.split?view=netframework-4.8
-
         [Fact]
         public void Regex_Creation_And_IsMatch()
         {
@@ -165,6 +159,25 @@ namespace DotNetRegexTutorial
 
             IEnumerable<string> ones = matches.Select(m => m.Groups["one"].Value);
             Assert.Equal(["1", "1"], ones);
+        }
+
+        [Fact]
+        public void Group_Captures()
+        {
+            Group letter = Regex.Match("abc", @"(\w)+").Groups[1];
+
+            // A repeated group only keeps its last value
+            Assert.Equal("c", letter.Value);
+            Assert.Equal(["a", "b", "c"], letter.Captures.Select(c => c.Value));
+        }
+
+        [Fact]
+        public void Regex_Split()
+        {
+            Assert.Equal(["1", "22", "333"], Regex.Split("1, 22,333", @",\s*"));
+
+            // Captured groups end up in the result
+            Assert.Equal(["1", "-", "2"], Regex.Split("1-2", "(-)"));
         }
 
         [Fact]
