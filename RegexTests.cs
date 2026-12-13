@@ -8,6 +8,15 @@ namespace DotNetRegexTutorial
 {
     public partial class RegexTests
     {
+        // Not Covered:
+        // - Regex.EnumerateMatches / ValueMatch (.NET 7): allocation free matching
+        // - Regex.EnumerateSplits (.NET 9)
+        // - regex.Replace(input, replacement, count)
+        // - RegexOptions.RightToLeft
+        // - Balancing groups: (?<open-close>…)
+        // - Variable length lookbehind: (?<=\d+)
+        // - Inline ExplicitCapture: (?n)
+
         #region Creation & Options
 
         [Fact]
