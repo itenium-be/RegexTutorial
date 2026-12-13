@@ -1,3 +1,6 @@
 <Solution>
+  <Folder Name="/NetFramework/">
+    <Project Path="NetFramework/DotNetRegexTutorial.NetFramework.csproj" />
+  </Folder>
   <Project Path="DotNetRegexTutorial.csproj" />
 </Solution>
