@@ -79,6 +79,18 @@ namespace DotNetRegexTutorial
             Assert.Matches(spacedRegex, "1 2");
         }
 
+        [Fact]
+        public void Regex_Escape()
+        {
+            const string userInput = "1+1=2?";
+
+            string pattern = Regex.Escape(userInput);
+            Assert.Equal(@"1\+1=2\?", pattern);
+            Assert.Matches(new Regex(pattern), "Is 1+1=2?");
+
+            Assert.Equal(userInput, Regex.Unescape(pattern));
+        }
+
         #endregion
 
         #region Matching
