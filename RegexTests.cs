@@ -24,10 +24,47 @@ namespace DotNetRegexTutorial
             Assert.True(isMatch);
 
             // RegexOptions.Compiled: Increased startup time for decreased execution time
-            // RegexOptions.IgnoreCase
-            // RegexOptions.ExplicitCapture: Only explicitly named/numbered groups are captured. (Skip the `(?:…)`)
-            // RegexOptions.Multiline: `^` and `$` match beginning of line
-            // RegexOptions.Singleline: `.` matches `\n`
+        }
+
+        [Fact]
+        public void RegexOptions_IgnoreCase()
+        {
+            Assert.DoesNotMatch(new Regex("abc"), "ABC");
+            Assert.Matches(new Regex("abc", RegexOptions.IgnoreCase), "ABC");
+        }
+
+        [Fact]
+        public void RegexOptions_ExplicitCapture()
+        {
+            // Only named groups capture: no need for (?:…)
+            Match match = Regex.Match("1-2", @"(\d)-(?<two>\d)", RegexOptions.ExplicitCapture);
+
+            Assert.Equal(2, match.Groups.Count);
+            Assert.Equal("2", match.Groups["two"].Value);
+        }
+
+        [Fact]
+        public void RegexOptions_Multiline()
+        {
+            // ^ and $ match at the start and end of every line
+            Assert.Empty(Regex.Matches("a\nb", @"^\w$"));
+            Assert.Equal(2, Regex.Matches("a\nb", @"^\w$", RegexOptions.Multiline).Count);
+        }
+
+        [Fact]
+        public void RegexOptions_Singleline()
+        {
+            // . also matches \n
+            Assert.DoesNotMatch(new Regex("a.b"), "a\nb");
+            Assert.Matches(new Regex("a.b", RegexOptions.Singleline), "a\nb");
+        }
+
+        [Fact]
+        public void RegexOptions_NonBacktracking()
+        {
+            // Linear time: the pattern that times out in Regex_Timeout does not
+            var regex = new Regex("^(a+)+$", RegexOptions.NonBacktracking, TimeSpan.FromMilliseconds(10));
+            Assert.DoesNotMatch(regex, new string('a', 30) + "!");
         }
 
         [Fact]
