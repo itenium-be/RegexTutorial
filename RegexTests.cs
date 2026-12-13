@@ -7,7 +7,7 @@ using Xunit;
 
 namespace DotNetRegexTutorial
 {
-    public class RegexTests
+    public partial class RegexTests
     {
         // Not Covered:
         // Subexpression captures:
@@ -34,6 +34,16 @@ namespace DotNetRegexTutorial
                 \d    # Any digit
                 [0-9] # With character class
                 ", RegexOptions.IgnorePatternWhitespace);
+        }
+
+        [GeneratedRegex(@"(\d+)-(\d+)")]
+        private static partial Regex DashedNumbers { get; }
+
+        [Fact]
+        public void Regex_GeneratedAtCompileTime()
+        {
+            Match match = DashedNumbers.Match("1-22");
+            Assert.Equal("22", match.Groups[2].Value);
         }
 
         [Fact]
