@@ -65,10 +65,10 @@ namespace DotNetRegexTutorial
         {
             Match match = Regex.Match("1-22-333", @"(\d+)-(\d+)-(\d+)(-\d+)?");
 
-            IReadOnlyList<Group> groups = match.Groups;
+            GroupCollection groups = match.Groups;
             Assert.Equal(5, groups.Count);
             
-            Assert.Equal("1-22-333", groups.First().Value);
+            Assert.Equal("1-22-333", groups[0].Value);
 
             Group one = match.Groups.OfType<Group>().Skip(1).First();
             Assert.Equal("1", one.Value);
@@ -80,12 +80,12 @@ namespace DotNetRegexTutorial
         [Fact]
         public void Regex_OfType_For_Linq()
         {
-            IEnumerable<Match> matches = Regex.Matches("1 22 333", @"\d+").OfType<Match>();
-            Assert.Equal(new[] { "1", "22", "333" }, matches.Select(m => m.Value));
+            IEnumerable<Match> matches = Regex.Matches("1 22 333", @"\d+");
+            Assert.Equal(["1", "22", "333"], matches.Select(m => m.Value));
 
             // GroupCollection is also an IEnumerable<KeyValuePair<string, Group>>
-            IEnumerable<Group> groups = Regex.Match("1-22", @"(\d+)-(\d+)").Groups.OfType<Group>();
-            Assert.Equal(new[] { "1-22", "1", "22" }, groups.Select(g => g.Value));
+            IEnumerable<Group> groups = Regex.Match("1-22", @"(\d+)-(\d+)").Groups;
+            Assert.Equal(["1-22", "1", "22"], groups.Select(g => g.Value));
         }
 
         [Fact]
