@@ -28,11 +28,24 @@ namespace DotNetRegexTutorial
             // RegexOptions.ExplicitCapture: Only explicitly named/numbered groups are captured. (Skip the `(?:…)`)
             // RegexOptions.Multiline: `^` and `$` match beginning of line
             // RegexOptions.Singleline: `.` matches `\n`
+        }
 
-            var commentedRegex = new Regex(@"
+        [Fact]
+        public void Regex_IgnorePatternWhitespace()
+        {
+            var commentedRegex = new Regex("""
                 \d    # Any digit
                 [0-9] # With character class
-                ", RegexOptions.IgnorePatternWhitespace);
+                """, RegexOptions.IgnorePatternWhitespace);
+
+            Assert.Matches(commentedRegex, "12");
+            Assert.DoesNotMatch(commentedRegex, "1 2");
+
+            var spacedRegex = new Regex("""
+                \d [ ] \d   # Literal space: [ ] or an escaped space
+                """, RegexOptions.IgnorePatternWhitespace);
+
+            Assert.Matches(spacedRegex, "1 2");
         }
 
         [Fact]
