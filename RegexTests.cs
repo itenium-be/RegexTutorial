@@ -106,15 +106,13 @@ namespace DotNetRegexTutorial
 
             Assert.Equal(2, matches.Count);
 
-            Match first = matches.First();
+            Match first = matches[0];
             Assert.Equal("1-22", first.Value);
 
-            Match second = matches.Last();
+            Match second = matches[^1];
             Assert.Equal("1-2", second.Value);
 
-
-            IReadOnlyList<Group> groups = first.Groups;
-            Group one = groups.Skip(1).First();
+            Group one = first.Groups["one"];
             Assert.Equal("one", one.Name);
             Assert.Equal("1", one.Value);
         }
