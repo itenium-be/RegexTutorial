@@ -39,7 +39,7 @@ namespace DotNetRegexTutorial
         public void RegexOptions_Multiline()
         {
             // ^ and $ match at the start and end of every line
-            Assert.Equal(0, Regex.Count("a\nb", @"^\w$"));
+            Assert.Empty(Regex.Matches("a\nb", @"^\w$"));
             Assert.Equal(2, Regex.Count("a\nb", @"^\w$", RegexOptions.Multiline));
         }
 
@@ -162,7 +162,11 @@ namespace DotNetRegexTutorial
         [Fact]
         public void Group_Captures()
         {
-            Group letter = Regex.Match("abc", @"(\w)+").Groups[1];
+            Match match = Regex.Match("abc", @"(\w)+");
+            Group letter = match.Groups[1];
+
+            Assert.Equal(2, match.Groups.Count);
+            Assert.Equal("abc", match.Groups[0].Value);
 
             // A repeated group only keeps its last value
             Assert.Equal("c", letter.Value);
@@ -173,6 +177,8 @@ namespace DotNetRegexTutorial
         public void Regex_Split()
         {
             Assert.Equal(["1", "22", "333"], Regex.Split("1, 22,333", @",\s*"));
+
+            Assert.Equal(["1", "2"], Regex.Split("1-2", "-"));
 
             // Captured groups end up in the result
             Assert.Equal(["1", "-", "2"], Regex.Split("1-2", "(-)"));
@@ -227,7 +233,7 @@ namespace DotNetRegexTutorial
 
         // RegexOptions.Compiled: Increased startup time for decreased execution time
 
-		[GeneratedRegex(@"(\d+)-(\d+)")]
+        [GeneratedRegex(@"(\d+)-(\d+)")]
         private static partial Regex DashedNumbers { get; }
 
         [Fact]
