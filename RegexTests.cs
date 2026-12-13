@@ -49,10 +49,18 @@ namespace DotNetRegexTutorial
         }
 
         [Fact]
+        public void Regex_Static_IsMatch()
+        {
+            bool isMatch = Regex.IsMatch("a1", @"\d+", RegexOptions.None);
+            Assert.True(isMatch);
+
+            bool noMatch = Regex.IsMatch("ab", @"\d+");
+            Assert.False(noMatch);
+        }
+
+        [Fact]
         public void Regex_Match()
         {
-            // bool mach = Regex.IsMatch("input", @"\d+", RegexOptions.None);
-
             var regex = new Regex(@"(\d+)");
             Match match = regex.Match("1 22 333");
             if (match.Success)
