@@ -77,7 +77,7 @@ namespace DotNetRegexTutorial
 
 
             // Static methods cache the regexes
-            var staticMatch = Regex.Match(@"\d+", "input");
+            var staticMatch = Regex.Match("input", @"\d+");
             Assert.False(staticMatch.Success);
         }
 
