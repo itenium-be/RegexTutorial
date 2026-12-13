@@ -8,6 +8,8 @@ namespace DotNetRegexTutorial
 {
     public partial class RegexTests
     {
+        #region Creation & Options
+
         [Fact]
         public void Regex_Creation_And_IsMatch()
         {
@@ -77,6 +79,10 @@ namespace DotNetRegexTutorial
             Assert.Matches(spacedRegex, "1 2");
         }
 
+        #endregion
+
+        #region Matching
+
         [Fact]
         public void Regex_Static_IsMatch()
         {
@@ -109,6 +115,10 @@ namespace DotNetRegexTutorial
             var staticMatch = Regex.Match("input", @"\d+");
             Assert.False(staticMatch.Success);
         }
+
+        #endregion
+
+        #region Groups
 
         [Fact]
         public void Regex_Match_Groups()
@@ -173,6 +183,10 @@ namespace DotNetRegexTutorial
             Assert.Equal(["a", "b", "c"], letter.Captures.Select(c => c.Value));
         }
 
+        #endregion
+
+        #region Split
+
         [Fact]
         public void Regex_Split()
         {
@@ -183,6 +197,10 @@ namespace DotNetRegexTutorial
             // Captured groups end up in the result
             Assert.Equal(["1", "-", "2"], Regex.Split("1-2", "(-)"));
         }
+
+        #endregion
+
+        #region Replace
 
         [Fact]
         public void Regex_Replace()
@@ -218,6 +236,10 @@ namespace DotNetRegexTutorial
             Assert.Equal("<b>Hello</b> World!", result);
         }
 
+        #endregion
+
+        #region Timeout
+
         [Fact]
         public void Regex_Timeout()
         {
@@ -233,6 +255,10 @@ namespace DotNetRegexTutorial
 
         // RegexOptions.Compiled: Increased startup time for decreased execution time
 
+        #endregion
+
+        #region GeneratedRegex
+
         [GeneratedRegex(@"(\d+)-(\d+)")]
         private static partial Regex DashedNumbers { get; }
 
@@ -242,5 +268,7 @@ namespace DotNetRegexTutorial
             Match match = DashedNumbers.Match("1-22");
             Assert.Equal("22", match.Groups[2].Value);
         }
+
+        #endregion
     }
 }
