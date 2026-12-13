@@ -11,7 +11,6 @@ namespace DotNetRegexTutorial
         // Not Covered:
         // - Regex.EnumerateMatches / ValueMatch (.NET 7): allocation free matching
         // - Regex.EnumerateSplits (.NET 9)
-        // - regex.Replace(input, replacement, count)
         // - RegexOptions.RightToLeft
         // - Balancing groups: (?<open-close>…)
         // - Variable length lookbehind: (?<=\d+)
@@ -231,6 +230,13 @@ namespace DotNetRegexTutorial
 
             result = Regex.Replace("1", @"(?<amount>\d+)", "$$ ${amount}");
             Assert.Equal("$ 1", result);
+        }
+
+        [Fact]
+        public void Regex_Replace_Count()
+        {
+            var regex = new Regex(@"\d");
+            Assert.Equal("x-x-3", regex.Replace("1-2-3", "x", 2));
         }
 
         [Theory]
