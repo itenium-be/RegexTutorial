@@ -83,8 +83,8 @@ namespace DotNetRegexTutorial
             IEnumerable<Match> matches = Regex.Matches("1 22 333", @"\d+");
             Assert.Equal(["1", "22", "333"], matches.Select(m => m.Value));
 
-            // GroupCollection is also an IEnumerable<KeyValuePair<string, Group>>
             IEnumerable<Group> groups = Regex.Match("1-22", @"(\d+)-(\d+)").Groups;
+            Assert.IsType<IEnumerable<KeyValuePair<string, Group>>>(groups, exactMatch: false);
             Assert.Equal(["1-22", "1", "22"], groups.Select(g => g.Value));
         }
 
