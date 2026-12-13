@@ -11,7 +11,6 @@ namespace DotNetRegexTutorial
         // Not Covered:
         // - Regex.EnumerateMatches / ValueMatch (.NET 7): allocation free matching
         // - Regex.EnumerateSplits (.NET 9)
-        // - RegexOptions.RightToLeft
         // - Balancing groups: (?<open-close>…)
         // - Variable length lookbehind: (?<=\d+)
         // - Inline ExplicitCapture: (?n)
@@ -67,6 +66,16 @@ namespace DotNetRegexTutorial
             // Linear time: the pattern that times out in Regex_Timeout does not
             var regex = new Regex("^(a+)+$", RegexOptions.NonBacktracking, TimeSpan.FromMilliseconds(10));
             Assert.DoesNotMatch(regex, new string('a', 30) + "!");
+        }
+
+        [Fact]
+        public void RegexOptions_RightToLeft()
+        {
+            Assert.Equal("333", Regex.Match("1-22-333", @"\d+", RegexOptions.RightToLeft).Value);
+
+            // Combined with a count: replace only the last match
+            var regex = new Regex(@"\d", RegexOptions.RightToLeft);
+            Assert.Equal("1-2-x", regex.Replace("1-2-3", "x", 1));
         }
 
         [Fact]
