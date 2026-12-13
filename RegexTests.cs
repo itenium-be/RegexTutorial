@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -26,7 +25,7 @@ namespace DotNetRegexTutorial
 
             // RegexOptions.Compiled: Increased startup time for decreased execution time
             // RegexOptions.IgnoreCase
-            // RegexOptions.ExplicitCapture: Only explicitly named/numbered groups are captured. (Skip the `(?:…)`)
+            // RegexOptions.ExplicitCapture: Only explicitly named/numbered groups are captured. (Skip the `(?:â€¦)`)
             // RegexOptions.Multiline: `^` and `$` match beginning of line
             // RegexOptions.Singleline: `.` matches `\n`
 
@@ -140,8 +139,8 @@ namespace DotNetRegexTutorial
         [Fact]
         public void Regex_Replace_With_Function()
         {
-            string input = "Hello World!";
-            string pattern = @"Hello";
+            const string input = "Hello World!";
+            const string pattern = "Hello";
 
             var result = Regex.Replace(input, pattern, (Match m) => $"<b>{m.Value}</b>");
             Assert.Equal("<b>Hello</b> World!", result);
