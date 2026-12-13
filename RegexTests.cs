@@ -91,19 +91,22 @@ namespace DotNetRegexTutorial
         [Fact]
         public void Regex_Matches_NamedGroups()
         {
-            IReadOnlyList<Match> matches = Regex.Matches("1-22, 1-2", @"(?<one>\d+)-(?<two>\d+)");
+            MatchCollection matches = Regex.Matches("1-22, 1-2", @"(?<one>\d+)-(?<two>\d+)");
 
             Assert.Equal(2, matches.Count);
 
             Match first = matches[0];
             Assert.Equal("1-22", first.Value);
 
-            Match second = matches[^1];
+            Match second = matches[^1]; // .Last()
             Assert.Equal("1-2", second.Value);
 
             Group one = first.Groups["one"];
             Assert.Equal("one", one.Name);
             Assert.Equal("1", one.Value);
+
+            IEnumerable<string> ones = matches.Select(m => m.Groups["one"].Value);
+            Assert.Equal(["1", "1"], ones);
         }
 
         [Fact]
