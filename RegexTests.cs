@@ -16,8 +16,6 @@ namespace DotNetRegexTutorial
 
             bool isMatch = regex.IsMatch("9");
             Assert.True(isMatch);
-
-            // RegexOptions.Compiled: Increased startup time for decreased execution time
         }
 
         [Fact]
@@ -41,12 +39,12 @@ namespace DotNetRegexTutorial
         public void RegexOptions_Multiline()
         {
             // ^ and $ match at the start and end of every line
-            Assert.Empty(Regex.Matches("a\nb", @"^\w$"));
-            Assert.Equal(2, Regex.Matches("a\nb", @"^\w$", RegexOptions.Multiline).Count);
+            Assert.Equal(0, Regex.Count("a\nb", @"^\w$"));
+            Assert.Equal(2, Regex.Count("a\nb", @"^\w$", RegexOptions.Multiline));
         }
 
         [Fact]
-        public void RegexOptions_Singleline()
+        public void RegexOptions_SingleLine()
         {
             // . also matches \n
             Assert.DoesNotMatch(new Regex("a.b"), "a\nb");
@@ -226,7 +224,10 @@ namespace DotNetRegexTutorial
             Assert.Equal("^(a+)+$", ex.Pattern);
         }
 
-        [GeneratedRegex(@"(\d+)-(\d+)")]
+
+        // RegexOptions.Compiled: Increased startup time for decreased execution time
+
+		[GeneratedRegex(@"(\d+)-(\d+)")]
         private static partial Regex DashedNumbers { get; }
 
         [Fact]
