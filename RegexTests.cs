@@ -139,15 +139,19 @@ namespace DotNetRegexTutorial
 
             result = Regex.Replace("1", @"(?<amount>\d+)", "$$ ${amount}");
             Assert.Equal("$ 1", result);
+        }
 
-            // $& : entire match
-            // $` : before
-            // $' : after
-            // $+ : last captured group
-            // $_ : entire input string
-
-            //result = Regex.Replace("1-22", @"(\d)", "$1+$2");
-            //Assert.Equal("(1)-(22)", result);
+        [Theory]
+        [InlineData("[$&]", "ab[12]cd")]     // entire match
+        [InlineData(" $` ", "ab ab cd")]     // before the match
+        [InlineData(" $' ", "ab cd cd")]     // after the match
+        [InlineData(" $+ ", "ab 2 cd")]      // last captured group
+        [InlineData(" $_ ", "ab ab12cd cd")] // entire input
+        [InlineData(" $3 ", "ab $3 cd")]     // unknown group stays literal
+        public void Regex_Replace_Substitutions(string replacement, string expected)
+        {
+            string result = Regex.Replace("ab12cd", @"(\d)(\d)", replacement);
+            Assert.Equal(expected, result);
         }
 
         [Fact]
