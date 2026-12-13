@@ -35,16 +35,6 @@ namespace DotNetRegexTutorial
                 ", RegexOptions.IgnorePatternWhitespace);
         }
 
-        [GeneratedRegex(@"(\d+)-(\d+)")]
-        private static partial Regex DashedNumbers { get; }
-
-        [Fact]
-        public void Regex_GeneratedAtCompileTime()
-        {
-            Match match = DashedNumbers.Match("1-22");
-            Assert.Equal("22", match.Groups[2].Value);
-        }
-
         [Fact]
         public void Regex_Match()
         {
@@ -160,6 +150,16 @@ namespace DotNetRegexTutorial
                 string input = ex.Input;
                 string pattern = ex.Pattern;
             }
+        }
+
+        [GeneratedRegex(@"(\d+)-(\d+)")]
+        private static partial Regex DashedNumbers { get; }
+
+        [Fact]
+        public void Regex_GeneratedAtCompileTime()
+        {
+            Match match = DashedNumbers.Match("1-22");
+            Assert.Equal("22", match.Groups[2].Value);
         }
     }
 }
