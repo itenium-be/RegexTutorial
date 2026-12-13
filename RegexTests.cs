@@ -167,17 +167,13 @@ namespace DotNetRegexTutorial
         [Fact]
         public void Regex_Timeout()
         {
-            try
-            {
-                var rgx = new Regex(@"\b\w+\b", RegexOptions.None, TimeSpan.FromMilliseconds(1000));
-                rgx.Match("input");
-            }
-            catch (RegexMatchTimeoutException ex)
-            {
-                TimeSpan timeout = ex.MatchTimeout;
-                string input = ex.Input;
-                string pattern = ex.Pattern;
-            }
+            var timeout = TimeSpan.FromMilliseconds(10);
+            var rgx = new Regex("^(a+)+$", RegexOptions.None, timeout);
+
+            var ex = Assert.Throws<RegexMatchTimeoutException>(() => rgx.Match(new string('a', 30) + "!"));
+
+            Assert.Equal(timeout, ex.MatchTimeout);
+            Assert.Equal("^(a+)+$", ex.Pattern);
         }
 
         [GeneratedRegex(@"(\d+)-(\d+)")]
